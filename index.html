@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIKX EVENTS — Immersive Experiences | Mumbai & Pune</title>
+  <meta name="description" content="NIKX Events architects unforgettable nightlife, creative summits, and immersive cultural experiences across Mumbai and Pune." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;1,400;1,600&family=Poppins:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- 1-100 Full-Site Loader -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading website">
+    <div class="preloader__top">
+      <span class="mono-tag">NIKX // EXPERIENCE INITIALIZATION</span>
+      <span class="mono-tag">MUM // PUN</span>
+    </div>
+    <div class="preloader__center">
+      <div class="preloader__counter" id="preloader-counter">1</div>
+      <div class="preloader__bar" aria-hidden="true">
+        <div class="preloader__progress" id="preloader-progress"></div>
+      </div>
+    </div>
+    <div class="preloader__bottom">
+      <span class="mono-tag">LOADING SPATIAL EXPERIENCE</span>
+      <span class="mono-tag" id="preloader-percent">001%</span>
+    </div>
+  </div>
+
+  <!-- Persistent Three.js Spatial Canvas -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor" id="custom-cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring">
+      <span class="cursor__label" id="cursor-label"></span>
+    </div>
+  </div>
+
+  <!-- Persistent HUD Navigation Frame -->
+  <header class="hud-header">
+    <a href="#hero" class="brand-logo" data-cursor="HOME">
+      <span class="brand-logo__mark">NIKX</span>
+      <span class="brand-logo__sub">EVENTS & PRODUCTION</span>
+    </a>
+
+    <nav class="hud-nav" aria-label="Primary Navigation">
+      <a href="#manifesto" class="hud-nav__link" data-cursor="READ">PHYLOSOPHY</a>
+      <a href="#experiences" class="hud-nav__link" data-cursor="EXPLORE">EXPERIENCES</a>
+      <a href="#lineup" class="hud-nav__link" data-cursor="TALENT">LINEUP</a>
+      <a href="#register" class="hud-nav__cta" data-cursor="JOIN">
+        <span>PASS ACCESS</span>
+        <i data-lucide="arrow-up-right"></i>
+      </a>
+    </nav>
+
+    <div class="hud-controls">
+      <button class="audio-toggle" id="audio-toggle" aria-label="Toggle Ambient Sound" data-cursor="AUDIO">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </button>
+      <button class="menu-trigger" id="menu-trigger" aria-label="Open Navigation Menu" data-cursor="MENU">
+        <span>MENU</span>
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile / Fullscreen Navigation Drawer -->
+  <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="nav-drawer__inner">
+      <div class="nav-drawer__links">
+        <a href="#manifesto" class="drawer-link"><span class="mono-tag">01</span> PHYLOSOPHY</a>
+        <a href="#experiences" class="drawer-link"><span class="mono-tag">02</span> EXPERIENCES</a>
+        <a href="#lineup" class="drawer-link"><span class="mono-tag">03</span> LINEUP</a>
+        <a href="#register" class="drawer-link"><span class="mono-tag">04</span> REGISTER</a>
+      </div>
+      <div class="nav-drawer__meta">
+        <p class="mono-tag">HUBS // MUMBAI & PUNE, MAHARASHTRA</p>
+        <p class="mono-tag">INFO@NIKXEVENTS.IN</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Bottom Telemetry Bar -->
+  <aside class="hud-footer" aria-hidden="true">
+    <div class="hud-footer__left">
+      <span class="status-dot"></span>
+      <span class="mono-tag">MUM // PUN — SEASON 2026/27</span>
+    </div>
+    <div class="hud-footer__center">
+      <div class="scroll-track">
+        <div class="scroll-track__fill" id="scroll-progress-bar"></div>
+      </div>
+    </div>
+    <div class="hud-footer__right">
+      <span class="mono-tag" id="scroll-percent">00%</span>
+    </div>
+  </aside>
+
+  <!-- Smooth Scroll Wrapper -->
+  <main id="smooth-wrapper">
+    <div id="smooth-content">
+
+      <!-- SECTION 01: HERO (Foundation Shell — Expanded in Stage 3) -->
+      <!-- SECTION 01: HERO (Spatial Stage + City Telemetry) -->
+      <section id="hero" class="section section--hero">
+        <div class="hero-spotlight" id="hero-spotlight" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-top-meta">
+            <span class="mono-tag">[ EST. MAHARASHTRA // IMMERSIVE PRODUCTION ]</span>
+            <div class="hero-hubs" role="group" aria-label="Focus City Hub">
+              <button type="button" class="hub-pill is-active" data-hub="MUMBAI" data-coords="19.0760° N, 72.8777° E" data-cursor="MUMBAI">
+                MUMBAI
+              </button>
+              <button type="button" class="hub-pill" data-hub="PUNE" data-coords="18.5204° N, 73.8567° E" data-cursor="PUNE">
+                PUNE
+              </button>
+              <span class="mono-tag hero-coords" id="hero-coords">19.0760° N, 72.8777° E</span>
+            </div>
+          </div>
+
+          <div class="hero-main">
+            <h1 class="hero-title" data-split="chars">
+              CREATING<span class="editorial-italic">Unforgettable</span> NIGHTS & SUMMITS
+            </h1>
+          </div>
+
+          <!-- <div class="hero-bottom">
+            <p class="hero-lead">
+              High-voltage cultural showcases, electronic experiences, and creative-tech gatherings engineered for Mumbai and Pune—built for attendees, young professionals, students, communities, and forward-thinking organizations.
+            </p>
+            <div class="hero-actions">
+              <a href="#manifesto" class="btn-ghost" data-cursor="MANIFESTO">
+                <span>READ MANIFESTO</span>
+              </a>
+              <a href="#lineup" class="btn-primary" data-cursor="EXPLORE">
+                <span>EXPLORE LINEUP</span>
+                <i data-lucide="arrow-down-right"></i>
+              </a>
+            </div>
+          </div> -->
+        </div>
+      </section>
+
+      <!-- SECTION 02: MANIFESTO (Scroll-Scrubbed Storytelling & Pillars) -->
+      <section id="manifesto" class="section section--manifesto">
+        <div class="container manifesto-layout">
+          <div class="manifesto-pin-wrap" id="manifesto-pin">
+            <p class="manifesto-statement1" >
+            WE DON’T JUST ORGANIZE EVENTS. WE CREATE EXPERIENCES.</p>
+            <p class="manifesto-statement" id="manifesto-statement">
+ <br> 
+
+Ordinary events fade by morning. NIKX Events & Production transforms sound, lighting, visuals and creative production into unforgettable live experiences across Pune and beyond.            </p>
+          </div>
+
+          <div class="manifesto-pillars">
+            <article class="pillar-card" data-cursor="PILLAR">
+              <div class="pillar-card__top">
+                <span class="mono-tag">01 / EVENT PRODUCTION</span>
+                <i data-lucide="sparkles"></i>
+              </div>
+              <h3 class="pillar-card__title">Complete Event Solutions
+</h3>
+              <p class="pillar-card__copy">
+End-to-end corporate event planning, production and execution, crafted to deliver exceptional experiences.</p>              </p>
+            </article>
+
+            <article class="pillar-card" data-cursor="PILLAR">
+              <div class="pillar-card__top">
+                <span class="mono-tag">02 / AUDIO VISUAL & ENTERTAINMENTE</span>
+                <i data-lucide="compass"></i>
+              </div>
+              <h3 class="pillar-card__title">Sound, Lights & Entertainment</h3>
+              <p class="pillar-card__copy">
+Professional sound, dynamic lighting, LED screens, celebrity performances, live bands, DJs and engaging entertainment.
+              </p>
+            </article>
+
+            <article class="pillar-card" data-cursor="PILLAR">
+              <div class="pillar-card__top">
+                <span class="mono-tag">03 / CREATIVE & LIVE EXPERIENCES</span>
+                <i data-lucide="users"></i>
+              </div>
+              <h3 class="pillar-card__title">Beyond the Ordinary</h3>
+              <p class="pillar-card__copy">
+Professional photography, cinematic videography, dance performances, celebrity anchors, special effects and spectacular fireworks.              </p>
+            </article>
+
+            <article class="pillar-card" data-cursor="PILLAR">
+              <div class="pillar-card__top">
+                <span class="mono-tag">04 / COMPLETE EVENT SERVICES</span>
+                <i data-lucide="layers"></i>
+              </div>
+              <h3 class="pillar-card__title">Every Detail. Perfectly Managed.
+</h3>
+              <p class="pillar-card__copy">
+                Tight run-of-show discipline, clear crowd flow, and sharp creative direction that make complex multi-format events feel effortless.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+<!-- SECTION 03: EXPERIENCES (Swiper Showcase + Format Filter) -->
+      <section id="experiences" class="section section--experiences">
+        <div class="container experiences-layout">
+          <div class="section-head">
+            <div>
+              <span class="mono-tag">03 // CURATED EXPERIENCES — SIGNATURE FORMATS</span>
+              <h2 class="section-title">
+                Signature <span class="editorial-italic">Worlds</span> We Build
+              </h2>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter Experiences by Format">
+              <button type="button" class="filter-btn is-active">CORPORATE</button>
+              <button type="button" class="filter-btn">NIGHT & SOUND</button>
+              <button type="button" class="filter-btn">WEDDINGS</button>
+              <button type="button" class="filter-btn">ANUAL FUNCTION</button>
+            </div>
+          </div>
+
+          <div class="swiper nikx-swiper" id="experiences-swiper">
+            <div class="swiper-wrapper" id="experiences-wrapper">
+
+              <!-- Card 01 -->
+              <article class="swiper-slide exp-card" data-category="NIGHTLIFE" data-cursor="INSPECT">
+                <div class="exp-card__visual exp-card__visual--one">
+                  <video class="exp-card__video" src="videos/experience-01.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                  <div class="exp-card__overlay"></div>
+                  <span class="exp-card__index">01</span>
+                </div>
+                <div class="exp-card__body">
+                  <div class="exp-card__meta">
+                    <span class="mono-tag">Whole end to end setup</span>
+                    <span class="mono-tag">PUNE</span>
+                  </div>
+                  <h3 class="exp-card__title">BHARATVARSH Annual Gathering</h3>
+                  <p class="exp-card__desc">
+                    Large-scale outdoor school gatherings featuring professional sound systems, LED screen panels, truss structures, and dynamic stage production, expertly managed for audiences of up to 4,000 people.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 02 -->
+              <article class="swiper-slide exp-card" data-category="SUMMIT" data-cursor="INSPECT">
+                <div class="exp-card__visual exp-card__visual--two">
+                  <video class="exp-card__video" src="videos/experience-02.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                  <div class="exp-card__overlay"></div>
+                  <span class="exp-card__index">02</span>
+                </div>
+                <div class="exp-card__body">
+                  <div class="exp-card__meta">
+                    <span class="mono-tag">SUMMITS & TECH</span>
+                    <span class="mono-tag">PUNE</span>
+                  </div>
+                  <h3 class="exp-card__title">Prop Connect 2026</h3>
+                  <p class="exp-card__desc">
+PORP CONNECT 2026 – A premium corporate event featuring professional sound, LED screens, truss structures and seamless event production.                </div>
+              </article>
+
+              <!-- Card 03 -->
+              <article class="swiper-slide exp-card" data-category="COMMUNITY" data-cursor="INSPECT">
+                <div class="exp-card__visual exp-card__visual--three">
+                  <video class="exp-card__video" src="videos/experience-03.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                  <div class="exp-card__overlay"></div>
+                  <span class="exp-card__index">03</span>
+                </div>
+                <div class="exp-card__body">
+                  <div class="exp-card__meta">
+                    <span class="mono-tag">SUMMITS & TECH</span>
+                    <span class="mono-tag">MUMBAI</span>
+                  </div>
+                  <h3 class="exp-card__title">NATIONAL CONVENTION 2026</h3>
+                  <p class="exp-card__desc">
+                  Successfully managed a prestigious corporate convention with professional AV production, sound, LED screens, stage setup and seamless event execution.                  </p>
+                </div>
+              </article>
+
+              <!-- Card 04 -->
+              <article class="swiper-slide exp-card" data-category="NIGHTLIFE" data-cursor="INSPECT">
+                <div class="exp-card__visual exp-card__visual--four">
+                  <video class="exp-card__video" src="videos/experience-04.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                  <div class="exp-card__overlay"></div>
+                  <span class="exp-card__index">04</span>
+                </div>
+                <div class="exp-card__body">
+                  <div class="exp-card__meta">
+                    <span class="mono-tag">NIGHT & SOUND</span>
+                    <span class="mono-tag">PUNE</span>
+                  </div>
+                  <h3 class="exp-card__title">SANGEET NIGHT</h3>
+                  <p class="exp-card__desc">
+                  SANGEET NIGHT – A spectacular musical celebration featuring premium sound, dynamic lighting, LED screens and grand stage production, flawlessly managed by NIKX Events & Production.                  </p>
+                </div>
+              </article>
+
+              <!-- Card 05 -->
+              <article class="swiper-slide exp-card" data-category="COMMUNITY" data-cursor="WHATSAPP">
+                <div class="exp-card__visual exp-card__visual--five">
+                  <video class="exp-card__video" src="videos/experience-05.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                  <div class="exp-card__overlay"></div>
+                  <span class="exp-card__index">05</span>
+                </div>
+                <div class="exp-card__body">
+                  <div class="exp-card__meta">
+                    <span class="mono-tag">CUSTOM EVENTS & PARTNERSHIPS</span>
+                    <span class="mono-tag">PUNE × MUMBAI</span>
+                  </div>
+                  <h3 class="exp-card__title">LET'S PLAN YOUR NEXT EVENT</h3>
+                  <p class="exp-card__desc">
+                    Tell us what you have in mind. Chat with the NIKX team about your event, celebration, or collaboration.
+                  </p>
+                  <a
+                    href="https://wa.me/?text=Hi%20NIKX%20Events%2C%20I%27d%20like%20to%20discuss%20an%20event%20or%20collaboration."
+                    class="btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat with NIKX Events on WhatsApp"
+                    data-cursor="CHAT"
+                  >
+                    <span>CHAT WITH US ON WHATSAPP</span>
+                    <i data-lucide="message-circle"></i>
+                  </a>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <div class="swiper-controls">
+            <div class="swiper-nav-btns">
+              <button type="button" class="swiper-ctrl-btn" id="exp-prev" aria-label="Previous Experience" data-cursor="PREV">
+                <i data-lucide="arrow-left"></i>
+              </button>
+              <button type="button" class="swiper-ctrl-btn" id="exp-next" aria-label="Next Experience" data-cursor="NEXT">
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+            <div class="swiper-pagination-custom" id="exp-counter">01 / 05</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: SPEAKERS, ARTISTS & MATTER.JS PLAYGROUND -->
+      <section id="lineup" class="section section--lineup">
+        <div class="container lineup-layout">
+          <div class="section-head">
+            <div>
+              <span class="mono-tag">04 // ROSTER & CULTURE — ARTISTS, SPEAKERS & GUESTS</span>
+              <h2 class="section-title">
+                TRUSTED BY CLIENTS.
+ <span class="editorial-italic">REMEMBERED FOR EXPERIENCES.
+</span>
+              </h2>
+            </div>
+            <p class="lineup-sub">
+Real experiences. Genuine feedback. Lasting relationships.            </p>
+          </div>
+
+          <!-- Editorial Talent Grid -->
+          <div class="talent-grid">
+            <article class="talent-card" data-cursor="ARTIST">
+              <div class="talent-card__media talent-card__media--one">
+                <div class="talent-card__scanline"></div>
+                <span class="talent-card__monogram">A/S</span>
+              </div>
+              <div class="talent-card__info">
+                <div class="talent-card__top">
+                  <h3 class="talent-card__name">Aaryan Suryavanshi</h3>
+                  <span class="mono-tag">PUNE</span>
+                </div>
+                <p class="talent-card__bio">
+Excellent coordination and professional execution by **NIKX Events & Production** made our Annual Gathering 2026 truly memorable. Their experience of 25+ successful gatherings speaks for itself. Highly recommended!         </p>
+                <span class="mono-tag talent-card__event">Founder & President
+Aryan Public School</span>
+              </div>
+            </article>
+
+            <article class="talent-card" data-cursor="SPEAKER">
+              <div class="talent-card__media talent-card__media--two">
+              
+               <span class="talent-card__monogram">S/G</span>
+              </div>
+              <div class="talent-card__info">
+                <div class="talent-card__top">
+                  <h3 class="talent-card__name">Sudhir Gayakwad</h3>
+                  <span class="mono-tag">PUNE</span>
+                </div>
+                <p class="talent-card__bio">
+Working with **NIKX Events & Production** was a great experience. Their team delivered excellent event management, professional production and smooth coordination. Their creativity, technical expertise and commitment to quality made the entire event a success. Highly recommended!                </p>
+                <span class="mono-tag talent-card__event">CEO Prowexa PVT LTD</span>
+              </div>
+            </article>
+
+            <article class="talent-card" data-cursor="CURATOR">
+              <div class="talent-card__media talent-card__media--three">
+                <div class="talent-card__scanline"></div>
+                <span class="talent-card__monogram">S/I</span>
+              </div>
+              <div class="talent-card__info">
+                <div class="talent-card__top">
+                  <h3 class="talent-card__name">Suraj Ishwar</h3>
+                  <span class="mono-tag">Nasik</span>
+                </div>
+                <p class="talent-card__bio">
+Working with **NIKX Events & Production** for our Product Launch Event was a fantastic experience. Their professional event management, creative stage setup and seamless coordination made the launch truly successful. We appreciate their dedication, creativity and attention to detail. Highly recommended!                </p>
+                <span class="mono-tag talent-card__event">CEO GADGET DASH & Billionaire AQUA</span>
+              </div>
+            </article>
+
+            <article class="talent-card" data-cursor="SELECTOR">
+              <div class="talent-card__media talent-card__media--four">
+                <div class="talent-card__scanline"></div>
+                <span class="talent-card__monogram">A/S</span>
+              </div>
+              <div class="talent-card__info">
+                <div class="talent-card__top">
+                  <h3 class="talent-card__name">Asma Kaleem Sheikh</h3>
+                  <span class="mono-tag">PUNE</span>
+                </div>
+                <p class="talent-card__bio">
+                  A wonderful experience working with **NIKX Events & Production** for our Annual Gatherings 2024 & 2025. Excellent event management, creative stage production and seamless coordination made both events truly memorable. We appreciate their professionalism and dedication!
+                </p>
+                <span class="mono-tag talent-card__event">Principal
+Oxford International School</span>
+              </div>
+            </article>
+              <article class="talent-card" data-cursor="SELECTOR">
+              <div class="talent-card__media talent-card__media--four">
+                <div class="talent-card__scanline"></div>
+                <span class="talent-card__monogram">C/C</span>
+              </div>
+              <div class="talent-card__info">
+                <div class="talent-card__top">
+                  <h3 class="talent-card__name">Chandrai Constructions</h3>
+                  <span class="mono-tag">PUNE</span>
+                </div>
+                <p class="talent-card__bio">
+NIKX Events & Production did an excellent job managing our Construction Site Launch Event. Their professional setup, creative execution and seamless coordination made the occasion truly memorable. Highly satisfied with their services!                </p>
+                <span class="mono-tag talent-card__event">Real Estate Firm</span>
+              </div>
+            </article>
+              <article class="talent-card" data-cursor="SELECTOR">
+              <div class="talent-card__media talent-card__media--four">
+                <div class="talent-card__scanline"></div>
+                <span class="talent-card__monogram">R/K</span>
+              </div>
+              <div class="talent-card__info">
+                <div class="talent-card__top">
+                  <h3 class="talent-card__name">ROHAN KULKARNI</h3>
+                  <span class="mono-tag">PUNE</span>
+                </div>
+                <p class="talent-card__bio">
+NIKX Events & Production made our Freshers Party an unforgettable experience! Excellent event management, energetic stage setup and seamless coordination. Truly professional team with outstanding execution. Highly recommended!                </p>
+                <span class="mono-tag talent-card__event">HOD JSPM COLLEGE</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Matter.js Interactive Culture Pit -->
+          <div class="physics-stage">
+            <div class="physics-stage__bar">
+              <div class="physics-stage__label">
+                <span class="status-dot"></span>
+                <span class="mono-tag">INTERACTIVE SONIC & CULTURE MATRIX // DRAG OR TOSS TAGS</span>
+              </div>
+              <div class="physics-stage__actions">
+                <button type="button" class="filter-btn" id="physics-zero-g" data-cursor="GRAVITY">ZERO-G: OFF</button>
+                <button type="button" class="filter-btn" id="physics-shake" data-cursor="PULSE">IMPULSE</button>
+              </div>
+            </div>
+            <div class="physics-canvas-wrap" id="physics-pit" data-cursor="GRAB"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: OUR WORK PHOTO CAROUSEL -->
+      <section id="gallery" class="section section--gallery" aria-labelledby="gallery-title">
+        <div class="container gallery-layout">
+          <header class="gallery-heading">
+            <div>
+              <span class="mono-tag">OUR WORK</span>
+              <h2 class="section-title" id="gallery-title">MOMENTS <span class="editorial-italic">WE CREATE.</span></h2>
+            </div>
+            <p class="gallery-description">From spectacular school gatherings to grand corporate celebrations, explore the experiences we've brought to life.</p>
+          </header>
+
+          <div class="gallery-carousel" id="event-gallery" role="region" aria-label="NIKX event photography" aria-roledescription="carousel">
+            <div class="gallery-frame" id="gallery-frame" aria-live="polite">
+              <img class="gallery-photo is-active" src="images/demo.jpg" alt="NIKX event moment 01" fetchpriority="high" decoding="async" />
+              <div class="gallery-scrim" aria-hidden="true"></div>
+              <div class="gallery-caption">
+                <span class="mono-tag gallery-caption__eyebrow">NIKX EVENTS & PRODUCTION</span>
+                <h3 class="gallery-caption__title" id="gallery-caption">Event Moment 01</h3>
+              </div>
+              <span class="mono-tag gallery-count" id="gallery-count" aria-live="polite">01 / 24</span>
+            </div>
+
+            <div class="gallery-toolbar">
+              <div class="gallery-pagination" id="gallery-pagination" aria-label="Choose gallery image"></div>
+              <div class="gallery-navigation">
+                <button type="button" class="gallery-nav-button" id="gallery-previous" aria-label="Previous image">
+                  <i data-lucide="arrow-left"></i>
+                </button>
+                <button type="button" class="gallery-nav-button" id="gallery-next" aria-label="Next image">
+                  <i data-lucide="arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: EVENT ENQUIRY -->
+      <section id="register" class="section section--register">
+        <div class="container register-layout">
+          <div class="event-contact">
+            <div class="event-contact__copy">
+              <span class="mono-tag">06 // EVENT ENQUIRY</span>
+              <h2 class="section-title">LET'S PLAN YOUR <span class="editorial-italic">NEXT BIG EVENT</span></h2>
+              <p>From concept to execution, we handle everything.</p>
+            </div>
+            <a class="whatsapp-cta" href="https://wa.me/917821073698?text=Hi%20I%20want%20to%20know%20more%20about%20your%20services" target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP">
+              <i data-lucide="message-circle"></i>
+              <span>CHAT WITH OUR TEAM</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+
+          <div class="enquiry-grid">
+            <form class="event-form" id="nikx-event-form">
+              <div class="event-form__grid">
+                <div class="event-field">
+                  <label class="mono-tag" for="event-name">FULL NAME *</label>
+                  <input type="text" id="event-name" name="name" placeholder="Your full name" autocomplete="name" required />
+                </div>
+                <div class="event-field">
+                  <label class="mono-tag" for="event-phone">PHONE NUMBER *</label>
+                  <input type="tel" id="event-phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel" required />
+                </div>
+                <div class="event-field">
+                  <label class="mono-tag" for="event-email">EMAIL ADDRESS *</label>
+                  <input type="email" id="event-email" name="email" placeholder="you@domain.com" autocomplete="email" required />
+                </div>
+                <div class="event-field">
+                  <label class="mono-tag" for="event-type">EVENT TYPE *</label>
+                  <select id="event-type" name="eventType" required>
+                    <option value="" selected disabled>Select event type</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Annual Gathering">Annual Gathering</option>
+                    <option value="Concert">Concert</option>
+                    <option value="College Festival">College Festival</option>
+                    <option value="Product Launch">Product Launch</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="event-field">
+                  <label class="mono-tag" for="event-date">EVENT DATE *</label>
+                  <input type="date" id="event-date" name="date" required />
+                </div>
+                <div class="event-field">
+                  <label class="mono-tag" for="event-location">EVENT LOCATION *</label>
+                  <input type="text" id="event-location" name="location" placeholder="City or venue" required />
+                </div>
+                <div class="event-field">
+                  <label class="mono-tag" for="event-budget">ESTIMATED BUDGET (OPTIONAL)</label>
+                  <input type="text" id="event-budget" name="budget" placeholder="e.g. INR 2 lakh" />
+                </div>
+              </div>
+              <div class="event-field">
+                <label class="mono-tag" for="event-message">MESSAGE / EVENT REQUIREMENTS *</label>
+                <textarea id="event-message" name="message" rows="4" placeholder="Tell us about your event, audience and requirements" required></textarea>
+              </div>
+              <button type="submit" class="btn-primary event-submit" data-cursor="SEND">
+                <span>SEND ENQUIRY ON WHATSAPP</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </form>
+
+            <aside class="event-faq" aria-label="Frequently asked questions">
+              <span class="mono-tag">FREQUENTLY ASKED</span>
+              <div class="faq-list">
+                <details>
+                  <summary>What types of events does NIKX EVENTS manage?</summary>
+                  <p>We manage corporate events, weddings, concerts, product launches, annual gatherings, college festivals and custom experiential events.</p>
+                </details>
+                <details>
+                  <summary>Do you provide complete end-to-end event management?</summary>
+                  <p>Yes. We handle planning, production, vendor coordination, on-ground execution and post-event wrap-up.</p>
+                </details>
+                <details>
+                  <summary>Do you provide stage, truss, LED screens, sound and lighting?</summary>
+                  <p>Yes. We provide complete stage, truss, LED, sound, lighting and technical production solutions.</p>
+                </details>
+                <details>
+                  <summary>Can you arrange catering, photography and videography?</summary>
+                  <p>Yes. We can coordinate trusted catering, photography and videography partners based on your event needs.</p>
+                </details>
+                <details>
+                  <summary>Do you manage corporate events, school annual functions and college festivals?</summary>
+                  <p>Yes. We produce corporate functions, school annual functions and large-scale college festivals across Mumbai and Pune.</p>
+                </details>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDITORIAL FOOTER -->
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <div class="brand-logo">
+              <span class="brand-logo__mark">NIKX</span>
+              <span class="brand-logo__sub">EVENTS & PRODUCTION</span>
+            </div>
+            <p class="footer-tagline">
+              End-to-end event planning, production and entertainment experiences for corporate gatherings, concerts, weddings, annual functions and college festivals across Mumbai and Pune.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <span class="mono-tag">NAVIGATION</span>
+            <a href="#hero">Home</a>
+            <a href="#manifesto">Philosophy</a>
+            <a href="#experiences">Experiences</a>
+            <a href="#lineup">Lineup</a>
+            <a href="#register">Event Enquiry</a>
+          </div>
+
+          <div class="footer-col">
+            <span class="mono-tag">WHAT WE PRODUCE</span>
+            <p>Corporate Events</p>
+            <p>Weddings & Sangeet</p>
+            <p>Concerts & College Festivals</p>
+            <p>Annual Functions & Launches</p>
+          </div>
+
+          <div class="footer-col">
+            <span class="mono-tag">HUBS & CONTACT</span>
+            <p>Mumbai & Pune</p>
+            <a href="tel:+917821073698">+91 78210 73698</a>
+            <a href="https://wa.me/917821073698" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            <a href="mailto:hello@nikxevents.in">hello@nikxevents.in</a>
+          </div>
+        </div>
+
+        <div class="container footer-bottom">
+          <span class="mono-tag">© 2026–2027 NIKX EVENTS. ALL RIGHTS RESERVED.</span>
+          <a href="#hero" class="mono-tag inline-link" data-cursor="TOP">
+            <span>BACK TO TOP</span>
+            <i data-lucide="arrow-up"></i>
+          </a>
+        </div>
+      </footer>
+
+      
+
+    </div>
+  </main>
+
+  <!-- Permitted External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Core Application Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
